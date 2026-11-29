@@ -90,12 +90,20 @@ const googleBusinessUrl = siteConfig.googleBusinessUrl?.trim();
 			{
 				hours.length > 0 && (
 					<>
-						<h2 id="horaires">Horaires du cabinet</h2>
-						<ul>
-							{hours.map((line) => (
-								<li>{line}</li>
+						<h2 id="horaires">Horaires d’ouverture</h2>
+						<p>
+							{hours.map((line, i) => (
+								<>
+									{i > 0 && <br />}
+									{line}
+								</>
 							))}
-						</ul>
+							<br />
+							{siteConfig.closedDaysNotice}
+						</p>
+						<p>
+							En cas d’urgence, contactez le <a href="tel:15">15</a> (Samu).
+						</p>
 					</>
 				)
 			}
@@ -164,8 +172,8 @@ const googleBusinessUrl = siteConfig.googleBusinessUrl?.trim();
 				<strong>Rendez-vous</strong> — réservation en ligne sur
 				<a href={siteConfig.doctolibUrl} target="_blank" rel="noopener noreferrer">Doctolib</a>.
 			</p>
-			<p class="muted">
-				Urgence vitale&nbsp;: <strong>15</strong> ou <strong>112</strong>.
+			<p>
+				En cas d’urgence, contactez le <a href="tel:15">15</a> (Samu).
 			</p>
 		</div>
 	</section>
