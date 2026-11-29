@@ -80,9 +80,8 @@ const clinicJson: Record<string, unknown> = {
 if (cabinetPhone) {
 	clinicJson.telephone = phoneTelHref(cabinetPhone).replace(/^tel:/, '');
 }
-if (googleBusinessUrl) {
-	clinicJson.hasMap = googleBusinessUrl;
-}
+const osmMapUrl = `https://www.openstreetmap.org/?mlat=${siteConfig.geo.lat}&mlon=${siteConfig.geo.lng}#map=18/${siteConfig.geo.lat}/${siteConfig.geo.lng}`;
+clinicJson.hasMap = googleBusinessUrl || osmMapUrl;
 // Horaires : uniquement s’ils sont renseignés dans src/config/site.ts (aucune valeur inventée)
 if (siteConfig.openingHours.length > 0) {
 	clinicJson.openingHoursSpecification = siteConfig.openingHours.map((slot) => ({
@@ -112,7 +111,7 @@ const jsonLd = {
 	'@graph': [
 		clinicJson,
 		{
-			'@type': 'Physician',
+			'@type': ['Physician', 'Podiatrist'],
 			'@id': `${siteOrigin}/#beligat`,
 			name: `${pd.firstName} ${pd.lastName}`,
 			jobTitle: pd.title,

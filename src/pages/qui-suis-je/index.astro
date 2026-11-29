@@ -7,7 +7,7 @@ import { media } from '../../config/media';
 // Titre ≤ 60 caractères : recherches sur le nom du praticien
 const title = 'Julien Beligat, pédicure-podologue à Armentières';
 const description =
-	'Julien Beligat, pédicure-podologue diplômé d’État, DU podologie du sport. Pôle Santé, 1 rue de Strasbourg, Armentières : parcours, formations. 03 20 77 70 37.';
+	'Julien Beligat, pédicure-podologue diplômé d’État, DU podologie du sport. Pôle Santé, 1 rue de Strasbourg, Armentières : formations. 03 20 77 70 37.';
 ---
 
 <SiteLayout {title} {description} canonicalPath="/qui-suis-je/" titleSuffix={false} breadcrumbLabel="Qui suis-je"
@@ -88,7 +88,16 @@ const description =
 					media.cabinet.map((item) => (
 						<figure>
 							<a href="/plan-acces/">
-								<img src={item.src} alt={item.alt} width="400" height="400" loading="lazy" decoding="async" />
+								<img
+									src={item.src}
+									srcset={item.srcset}
+									sizes="(max-width: 640px) 46vw, 280px"
+									alt={item.alt}
+									width={item.width}
+									height={item.height}
+									loading="lazy"
+									decoding="async"
+								/>
 							</a>
 							<figcaption>{item.alt}</figcaption>
 						</figure>

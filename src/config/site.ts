@@ -97,7 +97,7 @@ export const siteConfig = {
 	seo: {
 		/** 140–160 caractères (au-delà, Google tronque). */
 		defaultDescription:
-			'Pédicure-podologue à Armentières (Pôle Santé, 1 rue de Strasbourg) : bilan podologique, semelles sur mesure, soins des pieds. RDV Doctolib ou 03 20 77 70 37.',
+			'Pédicure-podologue à Armentières (Pôle Santé, 1 rue de Strasbourg) : bilan, semelles sur mesure et soins des pieds. RDV Doctolib ou 03 20 77 70 37.',
 		/** Mots-clés indicatifs pour la rédaction uniquement (plus publiés : la balise meta keywords est ignorée par Google). */
 		keywords: [
 			'podologue Armentières',
@@ -126,7 +126,9 @@ export const siteConfig = {
 
 export const colors = {
 	primary: '#2E5262',
-	accent: '#CC8233',
+	accent: '#9C5819',
+	accentHover: '#8E5B23',
+	accentOnDark: '#E8A85A',
 } as const;
 
 export const dayLabelsFr: Record<DayOfWeek, string> = {
