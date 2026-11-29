@@ -1,0 +1,94 @@
+---
+/**
+ * Adresse e-mail protégée contre la collecte automatique (robots d’extraction), même principe que hfe-energie.fr.
+ *
+ * - Le HTML ne contient ni l’adresse en clair, ni de lien « mailto: ».
+ * - L’adresse est stockée inversée puis encodée en base64 (data-pe) ; un petit script (bundlé une seule fois
+ *   par page par Astro) la reconstitue au chargement et crée le vrai lien mailto.
+ * - Sans JavaScript : « utilisateur [at] domaine » (lisible par un humain).
+ *
+ * Props :
+ *   email        : adresse à protéger
+ *   link         : true (défaut) = lien mailto cliquable ; false = texte seul
+ *   class, style : appliqués à l’élément
+ *   fallbackHref : mode « contenu » (bouton icône) : avec un slot, l’élément est un lien vers cette URL
+ *                  sans JavaScript (ex. /plan-acces/#contact), remplacé par mailto: au chargement.
+ *   label        : aria-label du mode « contenu » (l’adresse est ajoutée après reconstitution)
+ */
+interface Props {
+	email: string;
+	link?: boolean;
+	class?: string;
+	style?: string;
+	fallbackHref?: string;
+	label?: string;
+}
+const { email, link = true, class: className, style, fallbackHref = '/plan-acces/#contact', label } = Astro.props;
+const encoded = Buffer.from([...email].reverse().join(''), 'utf8').toString('base64');
+const [user, domain] = email.split('@');
+const hasSlot = Astro.slots.has('default');
+---
+
+{
+	hasSlot ? (
+		<a
+			class:list={['protected-email', className]}
+			{style}
+			href={fallbackHref}
+			data-pe={encoded}
+			data-pe-mode="content"
+			data-pe-label={label}
+			aria-label={label}
+		>
+			<slot />
+		</a>
+	) : (
+		<span class:list={['protected-email', className]} {style} data-pe={encoded} data-pe-link={link ? '1' : '0'}>
+			{user}
+			<span aria-hidden="true"> [at] </span>
+			<span class="sr-only">&nbsp;arobase&nbsp;</span>
+			{domain}
+		</span>
+	)
+}
+
+<script>
+	function revealProtectedEmails() {
+		document.querySelectorAll<HTMLElement>('.protected-email[data-pe]').forEach((el) => {
+			try {
+				const bin = atob(el.dataset.pe || '');
+				const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+				const addr = Array.from(new TextDecoder().decode(bytes)).reverse().join('');
+				if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(addr)) return;
+				if (el.dataset.peMode === 'content') {
+					// Bouton icône : on garde le contenu, seul le lien change
+					(el as HTMLAnchorElement).href = 'mailto:' + addr;
+					if (el.dataset.peLabel) el.setAttribute('aria-label', `${el.dataset.peLabel} (${addr})`);
+					el.removeAttribute('data-pe');
+					return;
+				}
+				let target: HTMLElement = el;
+				if (el.dataset.peLink === '1') {
+					const a = document.createElement('a');
+					a.href = 'mailto:' + addr;
+					const cls = el.className.replace(/\bprotected-email\b/, '').trim();
+					if (cls) a.className = cls;
+					const st = el.getAttribute('style');
+					if (st) a.setAttribute('style', st);
+					el.replaceWith(a);
+					target = a;
+				} else {
+					el.removeAttribute('data-pe');
+				}
+				target.textContent = addr;
+			} catch {
+				/* garde l’affichage « [at] » */
+			}
+		});
+	}
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', revealProtectedEmails, { once: true });
+	} else {
+		revealProtectedEmails();
+	}
+</script>

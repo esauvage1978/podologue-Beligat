@@ -1,23 +1,47 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { siteConfig, formatStructureAddress, formatStreetLine } from '../../config/site';
+import ProtectedEmail from '../../components/ProtectedEmail.astro';
+import {
+	siteConfig,
+	formatStructureAddress,
+	formatStreetLine,
+	phoneTelHref,
+	formatOpeningHoursFr,
+} from '../../config/site';
 import { media } from '../../config/media';
 
-const title = 'Plan d’accès — Pôle Santé Armentières, transports & visites à domicile';
+// Titre ≤ 60 caractères : requête « 1 rue de strasbourg armentières »
+const title = 'Pôle Santé – 1 rue de Strasbourg, Armentières : accès & RDV';
 const description =
-	'Venir au cabinet Beligat au 1 rue de Strasbourg à Armentières : bus, parking, ascenseur et accès PMR. Carte indicative des visites à domicile.';
+	'Accès au Pôle Santé d’Armentières, 1 rue de Strasbourg : cabinet du podologue Julien Beligat (2e étage, ascenseur, PMR, parking, bus). RDV au 03 20 77 70 37.';
 const { lat, lng, homeVisitRadiusM } = siteConfig.geo;
+const phone = siteConfig.phone?.trim();
+const hours = formatOpeningHoursFr();
+const googleBusinessUrl = siteConfig.googleBusinessUrl?.trim();
 ---
 
-<SiteLayout {title} {description} canonicalPath="/plan-acces/">
-	<link slot="head" rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+<SiteLayout {title} {description} canonicalPath="/plan-acces/" titleSuffix={false} breadcrumbLabel="Plan d’accès"
+	ogImage="/og/plan-acces.jpg"
+	ogImageAlt="Accès au Cabinet Beligat, Pôle Santé, 1 rue de Strasbourg à Armentières"
+>
+	<!-- Leaflet 1.9.4 hébergé sur le site (public/lib/) : plus de dépendance à unpkg.com -->
+	<link slot="head" rel="stylesheet" href="/lib/leaflet-1.9.4/leaflet.css" />
 
 	<section class="hero-mesh" style="padding:clamp(2.5rem,6vw,4rem) 0">
 		<div class="container">
-			<h1 class="display" style="margin:0 0 0.75rem">Plan d’accès</h1>
+			<h1 class="display" style="margin:0 0 0.75rem">
+				Accès au cabinet&nbsp;: {siteConfig.structure.street}, {siteConfig.structure.city}
+			</h1>
 			<p class="lead" style="max-width:40rem">
 				<strong>{siteConfig.structure.name}</strong> — {formatStreetLine()}. Cabinet au <strong>2<sup>e</sup> étage</strong>,
 				avec <strong>ascenseur</strong> et <strong>accès PMR</strong>.
+				{
+					phone && (
+						<>
+							{' '}Tél.&nbsp;: <a href={phoneTelHref(phone)} style="color:inherit"><strong>{phone}</strong></a>.
+						</>
+					)
+				}
 			</p>
 			<div class="btn-group" style="margin-top:1.5rem">
 				<a class="btn btn--primary" href={siteConfig.doctolibUrl} target="_blank" rel="noopener noreferrer">
@@ -29,6 +53,13 @@ const { lat, lng, homeVisitRadiusM } = siteConfig.geo;
 					target="_blank"
 					rel="noopener noreferrer">Itinéraire OSM</a
 				>
+				{
+					googleBusinessUrl && (
+						<a class="btn btn--light" href={googleBusinessUrl} target="_blank" rel="noopener noreferrer">
+							Voir sur Google Maps (avis)
+						</a>
+					)
+				}
 			</div>
 		</div>
 	</section>
@@ -57,6 +88,26 @@ const { lat, lng, homeVisitRadiusM } = siteConfig.geo;
 				<span><span class="dot dot--cabinet" aria-hidden="true"></span> Cabinet (Pôle Santé)</span>
 				<span><span class="dot dot--zone" aria-hidden="true"></span> Zone indicative domicile (~{Math.round(homeVisitRadiusM / 1000)}&nbsp;km)</span>
 			</div>
+
+			{
+				hours.length > 0 && (
+					<>
+						<h2 id="horaires">Horaires du cabinet</h2>
+						<ul>
+							{hours.map((line) => (
+								<li>{line}</li>
+							))}
+						</ul>
+					</>
+				)
+			}
+
+			<h2>Patients d’Armentières et des communes voisines</h2>
+			<p>
+				Le cabinet accueille les patients d’<strong>Armentières</strong> et des communes voisines&nbsp;: La
+				Chapelle-d’Armentières, Houplines, Nieppe, Bailleul, ainsi que de la métropole lilloise (Lille, Loos,
+				Lambersart…). L’accès est rapide depuis la sortie A25.
+			</p>
 
 			<h2>Transports en commun</h2>
 			<p>Arrêts fréquemment cités à proximité (sources annuaires santé)&nbsp;:</p>
@@ -91,9 +142,16 @@ const { lat, lng, homeVisitRadiusM } = siteConfig.geo;
 			<p>
 				<strong>Adresse</strong> — {formatStructureAddress()}
 			</p>
+			{
+				phone ? (
+					<p>
+						<strong>Téléphone</strong> —{' '}
+						<a href={phoneTelHref(phone)}>{phone}</a>
+					</p>
+				) : null
+			}
 			<p>
-				<strong>Courriel</strong> — <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
-				<span class="muted">(à actualiser dans le fichier de configuration du site)</span>
+				<strong>Courriel</strong> — <ProtectedEmail email={siteConfig.contactEmail} />
 			</p>
 			<p>
 				<strong>Rendez-vous</strong> — réservation en ligne sur
@@ -105,7 +163,7 @@ const { lat, lng, homeVisitRadiusM } = siteConfig.geo;
 		</div>
 	</section>
 
-	<script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+	<script is:inline src="/lib/leaflet-1.9.4/leaflet.js"></script>
 	<script is:inline>
 		document.addEventListener('DOMContentLoaded', () => {
 			const el = document.getElementById('map-cabinet');

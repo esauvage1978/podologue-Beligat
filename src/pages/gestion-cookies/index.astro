@@ -1,17 +1,32 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { siteConfig } from '../../config/site';
+
+const { ga4MeasurementId } = siteConfig.analytics;
 
 const title = 'Cookies et traceurs';
-const description = 'Politique relative aux cookies — finalités, durées, paramétrage du navigateur.';
+const description =
+	'Politique relative aux cookies et à Google Analytics 4 — finalités, durées, paramétrage du navigateur.';
 ---
 
-<SiteLayout {title} {description} canonicalPath="/gestion-cookies/">
+<SiteLayout {title} {description} canonicalPath="/gestion-cookies/" breadcrumbLabel="Cookies">
 	<section class="section section--white">
 		<div class="container">
 			<div class="page-legal">
 				<h1>Cookies et traceurs</h1>
 
-	<p class="muted">Dernière mise à jour : mars 2026.</p>
+	<p class="muted">Dernière mise à jour : octobre 2026.</p>
+
+	<div class="card card--accent cookie-choice" id="vos-choix">
+		<h2 style="margin-top:0">Vos choix</h2>
+		<p id="cookie-status" style="margin-top:0">
+			Mesure d’audience (Google Analytics 4)&nbsp;: <strong data-consent-status>choix non enregistré</strong>.
+		</p>
+		<div class="btn-group">
+			<button type="button" class="btn btn--primary" data-consent-set="denied">Refuser la mesure d’audience</button>
+			<button type="button" class="btn btn--primary" data-consent-set="granted">Accepter la mesure d’audience</button>
+		</div>
+	</div>
 
 	<h2>1. Qu’est-ce qu’un cookie&nbsp;?</h2>
 	<p>
@@ -22,27 +37,81 @@ const description = 'Politique relative aux cookies — finalités, durées, par
 	</p>
 
 	<h2>2. État actuel de ce site</h2>
-	<div class="encart">
-		<p>
-			Dans sa <strong>version actuelle</strong>, le site vitrine est conçu pour <strong
-				>ne pas utiliser de cookies de mesure d’audience</strong
-			>, de <strong>publicité personnalisée</strong> ni de <strong>réseaux sociaux intégrés</strong> générant du
-			profilage.
-		</p>
-		<p>
-			Des cookies <strong>strictement techniques</strong> peuvent être déposés par le serveur ou le réseau de
-			distribution (CDN) de l’hébergeur pour assurer la sécurité, la disponibilité ou la performance du site. Ils ne
-			nécessitent pas de consentement lorsqu’ils sont indispensables à la fourniture du service explicitement demandé
-			(recommandations CNIL).
-		</p>
-	</div>
 
-	<h2>3. Si des cookies optionnels sont ajoutés ultérieurement</h2>
+	<h3>Cookies strictement techniques</h3>
 	<p>
-		Si le cabinet ajoute des fonctionnalités (statistiques anonymisées, lecteur vidéo tiers, boutons de partage, etc.)
-		qui déposent des cookies <strong>non essentiels</strong>, un <strong>bandeau de consentement</strong> conforme aux
-		règles de la CNIL sera mis en place avant tout dépôt, avec choix granulaire (accepter / refuser) et possibilité de
-		modifier le choix à tout moment.
+		Des cookies ou mécanismes <strong>strictement techniques</strong> peuvent être déposés par le serveur ou le réseau de
+		distribution (CDN) de l’hébergeur pour la sécurité, la disponibilité ou la performance du site. Lorsqu’ils sont
+		indispensables à la fourniture du service demandé, ils ne requièrent pas de consentement préalable (recommandations
+		<a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs">CNIL</a>).
+	</p>
+
+	<h3>Mesure d’audience — Google Analytics 4</h3>
+	<p>
+		Ce site utilise <strong>Google Analytics 4</strong> (fournisseur&nbsp;: <strong>Google Ireland Limited</strong>,
+		pour le compte de Google LLC), via la balise <strong>Google&nbsp;tag (gtag.js)</strong>. L’identifiant de mesure
+		affiché dans l’interface Google est&nbsp;: <code>{ga4MeasurementId}</code>. L’outil permet d’obtenir des
+		<strong>statistiques de fréquentation</strong> (pages vues, origine du trafic de façon agrégée, type d’appareil,
+		etc.) pour améliorer le site.
+	</p>
+	<p>
+		D’après la documentation Google, ces cookies peuvent notamment inclure (noms indicatifs, sous-domaine
+		«&nbsp;<code>.google.com</code>&nbsp;» ou domaine du site selon configuration)&nbsp;:
+	</p>
+	<table class="cookie-table">
+		<thead>
+			<tr>
+				<th scope="col">Cookie (indicatif)</th>
+				<th scope="col">Finalité</th>
+				<th scope="col">Durée indicative</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td><code>_ga</code></td>
+				<td>Identifier un navigateur / visiteur distinct pour les statistiques.</td>
+				<td>Jusqu’à <strong>2 ans</strong> (selon paramètres Google&nbsp;Analytics)</td>
+			</tr>
+			<tr>
+				<td><code>_ga_&lt;container-id&gt;</code></td>
+				<td>Conserver l’état de la session pour GA4 (souvent lié à l’ID de flux).</td>
+				<td>Jusqu’à <strong>2 ans</strong> (selon paramètres Google&nbsp;Analytics)</td>
+			</tr>
+		</tbody>
+	</table>
+	<p class="muted">
+		Les libellés exacts peuvent évoluer&nbsp;; l’information détaillée reste disponible dans les outils de votre
+		navigateur (liste des cookies du site) et dans la
+		<a href="https://policies.google.com/privacy?hl=fr" rel="noopener noreferrer">politique de confidentialité Google</a
+		>.
+	</p>
+	<p>
+		Il n’y a pas sur ce site de <strong>publicité personnalisée</strong> ni d’intégration de <strong
+			>réseaux sociaux</strong
+		>
+		pour du profilage marketing.
+	</p>
+
+	<h2>3. Consentement et cookies non essentiels</h2>
+	<p>
+		Les cookies de mesure d’audience ne sont pas indispensables au fonctionnement technique du site&nbsp;: en droit
+		français, leur dépôt est en principe subordonné à votre <strong>consentement</strong>, dans les conditions fixées par
+		la CNIL (traceurs «&nbsp;hors exemptés&nbsp;»).
+	</p>
+	<p>
+		C’est pourquoi un <strong>bandeau</strong> vous demande votre choix lors de votre première visite&nbsp;:
+		<strong>Google Analytics n’est chargé qu’après avoir cliqué sur «&nbsp;Tout accepter&nbsp;»</strong>. Refuser est
+		aussi simple qu’accepter, et le site fonctionne de la même façon dans les deux cas. Votre choix est conservé
+		<strong>6 mois</strong> dans le stockage local de votre navigateur (aucun cookie n’est déposé pour cela), puis la
+		question vous est posée à nouveau. Vous pouvez le modifier à tout moment avec les boutons «&nbsp;Vos choix&nbsp;»
+		en haut de cette page ou le lien «&nbsp;Gérer mes cookies&nbsp;» en bas de chaque page&nbsp;; en cas de refus, les
+		cookies <code>_ga</code> déjà déposés sont supprimés. Vous pouvez aussi refuser ou supprimer les cookies via les
+		paramètres de votre navigateur (voir section&nbsp;4).
+	</p>
+	<p>
+		Si d’autres fonctionnalités (vidéo intégrée, boutons de partage, etc.) venaient à déposer des traceurs
+		supplémentaires, les informations figurant sur cette page et le bandeau de consentement seront mis à jour
+		conformément aux règles applicables.
 	</p>
 	<p class="muted">
 		Cette évolution devra aussi rester compatible avec les règles de <strong>communication au public</strong> des
@@ -72,4 +141,22 @@ const description = 'Politique relative aux cookies — finalités, durées, par
 			</div>
 		</div>
 	</section>
+
+	<script is:inline>
+		(function () {
+			var label = { granted: 'acceptée', denied: 'refusée' };
+			function render() {
+				var el = document.querySelector('[data-consent-status]');
+				var v = window.pbConsent && window.pbConsent.get();
+				if (el) el.textContent = v ? label[v] : 'choix non enregistré';
+			}
+			document.querySelectorAll('[data-consent-set]').forEach(function (btn) {
+				btn.addEventListener('click', function () {
+					if (window.pbConsent) window.pbConsent.set(btn.getAttribute('data-consent-set'));
+				});
+			});
+			document.addEventListener('pb-consent-change', render);
+			render();
+		})();
+	</script>
 </SiteLayout>

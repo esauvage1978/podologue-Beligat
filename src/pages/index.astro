@@ -2,17 +2,102 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import BookLinks from '../components/BookLinks.astro';
 import JulienPortrait from '../components/JulienPortrait.astro';
-import { siteConfig, formatStreetLine } from '../config/site';
+import { siteConfig, formatStreetLine, phoneTelHref } from '../config/site';
 import { media } from '../config/media';
 
 const [cabHero, cabSemelles] = [media.cabinet[0], media.cabinet[1]];
+const phone = siteConfig.phone?.trim();
 
-const title = 'Pédicure-podologue à Armentières — semelles orthopédiques & bilan podologique';
+// Titre ≤ 60 caractères, requête principale « podologue armentières » en tête
+const title = 'Podologue Pédicure à Armentières : RDV Doctolib | Beligat';
 const description =
-	'Cabinet Beligat au Pôle Santé d’Armentières : deux pédicures-podologues, semelles orthopédiques sur mesure, bilan podologique et postural, podologie du sport, pédicurie. Prenez rendez-vous en ligne.';
+	'Julien Beligat, pédicure-podologue à Armentières (Pôle Santé, 1 rue de Strasbourg). Semelles sur mesure, bilan et soins. RDV sur Doctolib ou au 03 20 77 70 37.';
+
+const faqLd = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: [
+		{
+			'@type': 'Question',
+			name: 'Où consulter un pédicure-podologue à Armentières ?',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: `Le ${siteConfig.brandName} se situe au ${siteConfig.structure.name}, ${siteConfig.structure.street}, ${siteConfig.structure.postalCode} ${siteConfig.structure.city} (2e étage, ascenseur, accès PMR). Julien Beligat, pédicure-podologue diplômé d'État, y consulte. Réservation sur Doctolib ou par téléphone.`,
+			},
+		},
+		{
+			'@type': 'Question',
+			name: "Podologue à La Chapelle-d'Armentières, Houplines ou Lille métropole ?",
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: "Le cabinet est à Armentières mais accueille des patients de La Chapelle-d'Armentières, Houplines, Nieppe, Bailleul et de toute la métropole lilloise (Lille, Loos, Lambersart…). Accès rapide depuis la sortie A25.",
+			},
+		},
+		{
+			'@type': 'Question',
+			name: 'Semelles orthopédiques : faut-il consulter un podologue ou un orthopédiste ?',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: "Le pédicure-podologue réalise un bilan podologique, conçoit et fabrique les orthèses plantaires (semelles orthopédiques) sur mesure. L'orthopédiste-orthésiste intervient pour des appareillages différents. Au cabinet, nous proposons des semelles orthopédiques à Armentières avec suivi inclus, adaptées au quotidien comme au sport.",
+			},
+		},
+		{
+			'@type': 'Question',
+			name: 'Posturologue, bilan postural : que propose le cabinet ?',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: "Nous réalisons des bilans posturaux dans le champ du pied, de la marche et des appuis, coordonnés avec le bilan podologique. Le terme posturologue recouvre parfois d'autres approches : en tant que podologue posturologue, nous restons transparents sur notre exercice de pédicurie-podologie et la posturologie liée au pied.",
+			},
+		},
+		{
+			'@type': 'Question',
+			name: 'Podologue du sport, podologie sportive : quelles formations ?',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: "Julien Beligat est titulaire du DU Podologie du sport (Université de Lille). Le cabinet prend en charge coureurs, footballeurs et sportifs amateurs : bilan biomécanique, semelles de sport, prévention des blessures, K-tape.",
+			},
+		},
+		{
+			'@type': 'Question',
+			name: 'Soins de pédicurie : cors, durillons, ongles incarnés ?',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: "La pédicurie (soins des pieds) fait partie intégrante de notre exercice : cors, durillons, ongles incarnés, onychoplastie (reconstruction d'ongle), orthonyxie (correction de courbure). Ce sont des soins médicaux, distincts de la pédicure esthétique.",
+			},
+		},
+		{
+			'@type': 'Question',
+			name: 'Pédicure-podologue à domicile pour personnes âgées ?',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: "Oui, des visites à domicile sont possibles pour les patients à mobilité réduite (personnes âgées, post-opératoire) dans un rayon autour d'Armentières. Rendez-vous à domicile uniquement par téléphone.",
+			},
+		},
+		{
+			'@type': 'Question',
+			name: 'Podologue enfant : proposez-vous de la podopédiatrie ?',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: "Oui : podologie pédiatrique (podopédiatrie) pour le suivi de la marche, pieds plats ou creux, semelles adaptées à la croissance. Consultation après examen clinique.",
+			},
+		},
+		{
+			'@type': 'Question',
+			name: 'Tarifs podologue : quel remboursement pour les semelles orthopédiques ?',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: "Les tarifs indicatifs sont affichés sur Doctolib et lemedecin.fr. Les semelles orthopédiques sont partiellement remboursées par la Sécurité sociale sur ordonnance, avec un complément variable selon votre mutuelle.",
+			},
+		},
+	],
+};
 ---
 
-<SiteLayout {title} {description} canonicalPath="/">
+<SiteLayout {title} {description} canonicalPath="/" titleSuffix={false}
+	ogImage="/og/accueil.jpg"
+	ogImageAlt="Cabinet Beligat, podologue à Armentières : bilans, semelles sur mesure, soins des pieds"
+>
+	<script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />
 	<section class="hero-mesh" aria-labelledby="hero-title">
 		<div class="container">
 			<div>
@@ -21,10 +106,19 @@ const description =
 					semelles adaptées
 				</h1>
 				<p class="lead">
-					Au <strong>Pôle Santé d’Armentières</strong>, nous vous accompagnons avec des soins de pédicurie-podologie
-					strictement encadrés par le diplôme d’État : prévention, soulagement, performance et confort de la marche.
+					Au <strong>Pôle Santé d’Armentières</strong>, <strong>Julien Beligat</strong>, <strong>pédicure-podologue</strong>,
+					assure une <strong>podologie du quotidien</strong> pour <strong>tous les âges</strong>, avec
+					<strong>podologie sportive</strong>, suivis <strong>podopédiatriques</strong>, <strong>bilans posturaux</strong>,
+					semelles sur mesure et <strong>pédicurie</strong> — dans le cadre du diplôme d’État.
 				</p>
 				<BookLinks variant="hero" />
+				{
+					phone && (
+						<p class="hero-phone">
+							Ou par téléphone&nbsp;: <a href={phoneTelHref(phone)}>{phone}</a>
+						</p>
+					)
+				}
 				<p class="hero-footnote">
 					Les visites à domicile se réservent <strong>par téléphone</strong> (modalités selon zone — voir le
 					<a href="/plan-acces/">plan d’accès</a>).
@@ -43,7 +137,7 @@ const description =
 						fetchpriority="high"
 					/>
 					<div class="hero-visual__portrait-wrap">
-						<JulienPortrait priority />
+						<JulienPortrait />
 					</div>
 				</div>
 				<div class="hero-card">
@@ -65,7 +159,7 @@ const description =
 			<div class="section-head">
 				<h2 id="pourquoi-title" class="section-title">Pourquoi nous consulter&nbsp;?</h2>
 				<p class="lead">
-					Un cabinet à taille humaine, deux professionnels diplômés d’État, des actes clairs et des explications
+					Un cabinet à taille humaine, un pédicure-podologue diplômé d’État, des actes clairs et des explications
 					compréhensibles — sans promesse irréaliste : la podologie est une prise en charge médicale, pas une
 					affaire marketing.
 				</p>
@@ -166,16 +260,16 @@ const description =
 		<div class="container">
 			<div class="section-head">
 				<h2 id="equipe-title" class="section-title">
-					Deux pédicures&#x2011;podologues&nbsp;à votre écoute
+					Votre pédicure&#x2011;podologue&nbsp;à Armentières
 				</h2>
 				<p class="lead">
-					<strong>M. Julien Beligat</strong> et <strong>Mme Margot Lecomte</strong>, diplômés d’État, exercent au même
-					étage au sein du <strong>{siteConfig.structure.name}</strong> — {formatStreetLine()},{' '}
+					<strong>M. Julien Beligat</strong>, diplômé d’État, vous reçoit au 2<sup>e</sup> étage du
+					<strong>{siteConfig.structure.name}</strong> — {formatStreetLine()},{' '}
 					{siteConfig.structure.country}.
 				</p>
 			</div>
-			<div class="grid-cards grid-cards--equipe">
-				<article class="card card--photo">
+			<div class="grid-cards grid-cards--equipe grid-cards--solo">
+				<article class="card card--photo card--solo">
 					<div class="card-photo card-photo--portrait">
 						<JulienPortrait />
 					</div>
@@ -190,28 +284,98 @@ const description =
 						</p>
 					</div>
 				</article>
-				<article class="card card--photo">
-					<div class="card-photo">
-						<img
-							src={media.cabinet[2].src}
-							alt={media.cabinet[2].alt}
-							width="640"
-							height="400"
-							loading="lazy"
-							decoding="async"
-						/>
-					</div>
-					<div class="card-body">
-						<h3>Margot Lecomte</h3>
-						<p class="muted" style="margin-top:0">
-							Pédicure-podologue au sein du même cabinet, pour une prise en charge complémentaire et disponibilités
-							élargies pour les patients du secteur.
-						</p>
-						<p style="margin-bottom:0">
-							<a href="/qui-suis-je/">En savoir plus</a>
-						</p>
-					</div>
-				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="section section--white prose-page" aria-labelledby="faq-accueil">
+		<div class="container">
+			<h2 id="faq-accueil" class="section-title" style="margin-bottom:1rem">Questions fréquentes</h2>
+			<div class="faq-list">
+				<div class="faq-item">
+					<h3>Pédicure-podologue à Armentières : où consulter ?</h3>
+					<p class="muted" style="margin:0">
+						Le cabinet est au <strong>{siteConfig.structure.name}</strong>, {formatStreetLine()} — 2<sup>e</sup> étage,
+						<strong>ascenseur</strong> et accès PMR. <strong>Julien Beligat</strong>, <strong>pédicure-podologue</strong>
+						diplômé d'État, vous y accueille. Réservation sur <strong>Doctolib</strong> ou par téléphone.
+						Les termes « <strong>podologue</strong> », « <strong>pédicure</strong> » et
+						« pédicure-podologue » désignent la même profession réglementée.
+					</p>
+				</div>
+				<div class="faq-item">
+					<h3>Podologue à La Chapelle-d'Armentières, Houplines, Lille métropole ?</h3>
+					<p class="muted" style="margin:0">
+						Le cabinet se situe à <strong>Armentières</strong> mais accueille des patients de
+						<strong>La Chapelle-d'Armentières</strong>, <strong>Houplines</strong>, Nieppe, <strong>Bailleul</strong>
+						et toute la <strong>métropole lilloise</strong> (Lille, Loos, Lambersart…). L'accès est rapide
+						(sortie A25) — voir le <a href="/plan-acces/">plan d'accès</a>.
+					</p>
+				</div>
+				<div class="faq-item">
+					<h3>Semelles orthopédiques : podologue ou orthopédiste ?</h3>
+					<p class="muted" style="margin:0">
+						Le <strong>pédicure-podologue</strong> réalise un <strong>bilan podologique</strong>, conçoit et fabrique
+						les <strong>orthèses plantaires</strong> (<strong>semelles orthopédiques</strong>) sur mesure, dans le
+						cadre de son diplôme d'État. L'orthopédiste-orthésiste intervient pour des appareillages
+						différents. Au cabinet, nous proposons des <strong>semelles orthopédiques à Armentières</strong> avec suivi
+						inclus — adaptées au quotidien comme au <strong>sport</strong>.
+					</p>
+				</div>
+				<div class="faq-item">
+					<h3>Posturologue, bilan postural : que propose le cabinet ?</h3>
+					<p class="muted" style="margin:0">
+						Nous réalisons des <strong>bilans posturaux</strong> dans le champ du pied, de la marche et des appuis,
+						coordonnés avec le <strong>bilan podologique</strong>. Le terme « <strong>posturologue</strong> »
+						recouvre parfois d'autres approches : en tant que <strong>podologue posturologue</strong>, nous restons
+						transparents sur notre exercice de <strong>pédicurie-podologie</strong> et la <strong>posturologie</strong>
+						liée au pied. <a href="/mes-services/">Voir les services</a>.
+					</p>
+				</div>
+				<div class="faq-item">
+					<h3>Podologue du sport, podologie sportive — formations ?</h3>
+					<p class="muted" style="margin:0">
+						<strong>Julien Beligat</strong> est titulaire du <strong>DU Podologie du sport</strong> (Université de
+						Lille). Le cabinet prend en charge coureurs, footballeurs et sportifs amateurs : <strong>bilan
+						biomécanique</strong>, semelles de sport, prévention des blessures, K-tape.
+						<strong>Podologue sportif</strong> proche Lille — <a href="/qui-suis-je/">parcours & formations</a>.
+					</p>
+				</div>
+				<div class="faq-item">
+					<h3>Soins de pédicurie : cors, durillons, ongles incarnés ?</h3>
+					<p class="muted" style="margin:0">
+						La <strong>pédicurie</strong> (<strong>soins des pieds</strong>) fait partie intégrante de notre exercice :
+						traitement des <strong>cors</strong>, <strong>durillons</strong>, <strong>ongles incarnés</strong>,
+						<strong>onychoplastie</strong> (reconstruction d'ongle), <strong>orthonyxie</strong> (correction de la
+						courbure) et soins de la peau. Ce sont des <strong>soins médicaux de pédicurie</strong>,
+						distincts de la pédicure esthétique (manucure).
+					</p>
+				</div>
+				<div class="faq-item">
+					<h3>Pédicure-podologue à domicile — personnes âgées ?</h3>
+					<p class="muted" style="margin:0">
+						Oui, des <strong>visites à domicile</strong> sont possibles pour les patients à mobilité réduite
+						(<strong>personnes âgées</strong>, post-opératoire) dans un rayon autour d'Armentières. Les rendez-vous
+						à domicile se réservent <strong>uniquement par téléphone</strong> — modalités et zone desservie sur la page
+						<a href="/plan-acces/">plan d'accès</a>.
+					</p>
+				</div>
+				<div class="faq-item">
+					<h3>Podologue enfant — podopédiatrie ?</h3>
+					<p class="muted" style="margin:0">
+						Le cabinet assure la <strong>podologie pédiatrique</strong> (<strong>podopédiatrie</strong>) : suivi
+						de la marche, troubles de l'appui, pieds plats ou creux chez l'enfant, <strong>semelles adaptées</strong>
+						à la croissance. Consultation après examen clinique, dans le cadre des actes autorisés par le diplôme d'État.
+					</p>
+				</div>
+				<div class="faq-item">
+					<h3>Tarifs podologue — remboursement des semelles ?</h3>
+					<p class="muted" style="margin:0">
+						Les <strong>tarifs</strong> indicatifs sont affichés sur <strong>Doctolib</strong> et lemedecin.fr. Les
+						<strong>semelles orthopédiques</strong> sont partiellement remboursées par la Sécurité sociale sur
+						ordonnance, avec un complément variable selon votre mutuelle. Le praticien vous informe du reste à charge
+						avant tout acte.
+					</p>
+				</div>
 			</div>
 		</div>
 	</section>

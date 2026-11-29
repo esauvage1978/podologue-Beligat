@@ -1,13 +1,27 @@
+/** Jours schema.org (anglais) — libellés français dans `dayLabelsFr`. */
+export type DayOfWeek = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
+
+/** Une plage horaire : mêmes horaires pour plusieurs jours possibles. */
+export interface OpeningHoursSlot {
+	days: DayOfWeek[];
+	/** Format 24 h « HH:MM » */
+	opens: string;
+	closes: string;
+}
+
 /**
  * Données du cabinet — mentions légales, SEO, carte.
  * Mettre à jour siteUrl / astro.config site en même temps.
  */
 export const siteConfig = {
-	/** Nom d’affichage court */
+	/**
+	 * Nom du cabinet, unifié partout (header, titres, footer, JSON-LD, pages légales).
+	 * À aligner EXACTEMENT sur le nom de la fiche Google Business Profile si elle diffère.
+	 */
 	brandName: 'Cabinet Beligat',
-	siteName: 'Cabinet Beligat — Podologie',
+	siteName: 'Cabinet Beligat',
 	shortTitle: 'Podologie — Armentières',
-	siteUrl: 'https://www.example.com',
+	siteUrl: 'https://podologue-beligat.fr',
 
 	structure: {
 		name: 'Pôle Santé Armentières',
@@ -33,12 +47,6 @@ export const siteConfig = {
 			title: 'Pédicure-podologue',
 			rpps: '10101583820',
 		},
-		associate: {
-			firstName: 'Margot',
-			lastName: 'Lecomte',
-			title: 'Pédicure-podologue',
-			rpps: undefined as string | undefined,
-		},
 	},
 
 	doctolibUrl: 'https://www.doctolib.fr/pedicure-podologue/armentieres/julien-beligat',
@@ -46,28 +54,72 @@ export const siteConfig = {
 	leMedecinUrl:
 		'https://lemedecin.fr/armentieres/cabinet-beligat-julien/pedicure-podologue/beligat-julien/d042cb7b914c9d5513dfc8de4bc6cb2e/pro/',
 
-	contactEmail: 'contact@example.com',
-	/** Si renseigné, affiche le bouton d’appel (format international conseillé, ex. +33320…) */
-	phone: '' as string,
+	/**
+	 * TODO (à compléter) : URL de la fiche Google Business Profile du cabinet
+	 * (ex. « https://maps.app.goo.gl/… » ou « https://www.google.com/maps/place/… »).
+	 * Tant que la valeur est vide, aucun bouton ni lien n’est affiché et rien n’est ajouté au JSON-LD.
+	 */
+	googleBusinessUrl: '' as string,
 
+	/**
+	 * TODO (à compléter) : horaires d’ouverture RÉELS du cabinet (ne pas inventer).
+	 * Tant que le tableau est vide, aucun horaire n’est affiché (plan d’accès, footer) ni ajouté au JSON-LD.
+	 * Exemple de format :
+	 *   { days: ['Monday', 'Tuesday', 'Thursday', 'Friday'], opens: '08:30', closes: '19:00' },
+	 *   { days: ['Saturday'], opens: '08:30', closes: '12:00' },
+	 */
+	openingHours: [] as OpeningHoursSlot[],
+
+	/** Toujours afficher via <ProtectedEmail> (jamais en clair ni dans le JSON-LD) : protection anti-collecte. */
+	contactEmail: 'julienbeligat@gmail.com',
+	/** Affiché sur le site (format unique « 03 20 77 70 37 ») ; le lien `tel:` est calculé par `phoneTelHref`. */
+	phone: '03 20 77 70 37',
+
+	/** Mesure d’audience (Google Analytics 4) — détail juridique sur /gestion-cookies/ */
+	analytics: {
+		ga4MeasurementId: 'G-5WKSGXJ5M9',
+	},
+
+	/**
+	 * Hébergeur (mentions légales, LCEN art. 6-III). Source : site d’o2switch, consulté le 18/10/2026
+	 * (pied de page et CGV https://www.o2switch.fr/cgv/ ; coordonnées recommandées par o2switch :
+	 * https://blog.o2switch.fr/que-renseigner-dans-la-page-mentions-legales/).
+	 */
 	hosting: {
-		name: 'À renseigner',
-		address: 'Adresse de l’hébergeur',
-		phone: '',
+		name: 'o2switch',
+		legalForm: 'SAS au capital de 100 000 €',
+		registration: 'RCS Clermont-Ferrand, SIRET 510 909 807 00032',
+		address: 'Chemin des Pardiaux, 63000 Clermont-Ferrand, France',
+		phone: '04 44 44 60 40',
+		url: 'https://www.o2switch.fr',
 	},
 
 	seo: {
+		/** 140–160 caractères (au-delà, Google tronque). */
 		defaultDescription:
-			'Pédicures-podologues à Armentières (Pôle Santé) : bilan podologique, semelles orthopédiques sur mesure, podologie du sport, pédicurie. Rendez-vous en ligne.',
+			'Pédicure-podologue à Armentières (Pôle Santé, 1 rue de Strasbourg) : bilan podologique, semelles sur mesure, soins des pieds. RDV Doctolib ou 03 20 77 70 37.',
+		/** Mots-clés indicatifs pour la rédaction uniquement (plus publiés : la balise meta keywords est ignorée par Google). */
 		keywords: [
+			'podologue Armentières',
+			'pédicure Armentières',
 			'pédicure-podologue Armentières',
+			'podologue 59280',
+			'bilan podologique Armentières',
+			'bilan postural Armentières',
+			'bilan postural podologue',
 			'semelles orthopédiques Armentières',
-			'bilan podologique',
-			'bilan postural',
 			'podologie du sport',
 			'orthèses plantaires',
 			'pédicurie Armentières',
-			'cabinet podologie 59280',
+			'cabinet podologie Armentières',
+			'pédicure-podologue Lille métropole',
+			'podologie sportive Armentières',
+			'DU podologie du sport Lille',
+			'podopédiatrie Armentières',
+			'podologie enfant Armentières',
+			'podologie du quotidien',
+			'bilan postural podologie',
+			'posturologie bilan podologique',
 		],
 	},
 } as const;
@@ -77,6 +129,24 @@ export const colors = {
 	accent: '#CC8233',
 } as const;
 
+export const dayLabelsFr: Record<DayOfWeek, string> = {
+	Monday: 'Lundi',
+	Tuesday: 'Mardi',
+	Wednesday: 'Mercredi',
+	Thursday: 'Jeudi',
+	Friday: 'Vendredi',
+	Saturday: 'Samedi',
+	Sunday: 'Dimanche',
+};
+
+/** Lignes lisibles « Lundi, Mardi : 08h30 – 19h00 » (vide si horaires non renseignés). */
+export function formatOpeningHoursFr(): string[] {
+	const fmt = (t: string) => t.replace(':', 'h');
+	return siteConfig.openingHours.map(
+		(slot) => `${slot.days.map((d) => dayLabelsFr[d]).join(', ')} : ${fmt(slot.opens)} – ${fmt(slot.closes)}`,
+	);
+}
+
 export function formatStructureAddress(): string {
 	const { structure } = siteConfig;
 	return `${structure.name}, ${structure.street}, ${structure.postalCode} ${structure.city}, ${structure.country}`;
@@ -85,4 +155,13 @@ export function formatStructureAddress(): string {
 export function formatStreetLine(): string {
 	const { structure } = siteConfig;
 	return `${structure.street}, ${structure.postalCode} ${structure.city}`;
+}
+
+/** Lien `tel:` (E.164 +33…) à partir d’un numéro français type «&nbsp;03 …&nbsp;». */
+export function phoneTelHref(phone: string): string {
+	const digits = phone.replace(/\D/g, '');
+	if (digits.length === 10 && digits.startsWith('0')) {
+		return `tel:+33${digits.slice(1)}`;
+	}
+	return `tel:${digits}`;
 }

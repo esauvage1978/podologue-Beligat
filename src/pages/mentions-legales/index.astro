@@ -1,9 +1,9 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProtectedEmail from '../../components/ProtectedEmail.astro';
 import { siteConfig, formatStructureAddress } from '../../config/site';
 
 const pd = siteConfig.practitioners.publicationDirector;
-const assoc = siteConfig.practitioners.associate;
 
 const title = 'Mentions légales';
 const description =
@@ -27,19 +27,11 @@ const description =
 		<strong>{formatStructureAddress()}</strong>.
 	</p>
 	<p>
-		<strong>Praticiens exerçant au sein de l’établissement</strong> (pédicures-podologues, diplôme d’État)&nbsp;:
+		<strong>Praticien exerçant au sein de l’établissement</strong> (pédicure-podologue, diplôme d’État)&nbsp;:
 	</p>
 	<ul>
 		<li>
 			<strong>{pd.civility} {pd.firstName} {pd.lastName}</strong> — {pd.title}. Numéro RPPS&nbsp;: {pd.rpps}.
-		</li>
-		<li>
-			<strong
-				>{assoc.firstName} {assoc.lastName}</strong
-			> — {assoc.title}.
-			{assoc.rpps
-			? ` Numéro RPPS : ${assoc.rpps}.`
-			: ' (identifiant RPPS : non communiqué sur ce site ; disponible sur demande ou via l’annuaire santé).'}
 		</li>
 	</ul>
 
@@ -51,13 +43,9 @@ const description =
 
 	<h2>3. Contact</h2>
 	<p>
-		Pour toute question relative au site (hors urgence médicale)&nbsp;: <a href={`mailto:${siteConfig.contactEmail}`}
-			>{siteConfig.contactEmail}</a
-		>.
-		<span class="muted">
-			(Adresse e-mail indicative — à remplacer dans <code>src/config/site.ts</code> par l’adresse réelle du
-			cabinet.)
-		</span>
+		Pour toute question relative au site (hors urgence médicale)&nbsp;: <ProtectedEmail
+			email={siteConfig.contactEmail}
+		/>.
 	</p>
 	<p class="muted">
 		En cas d’urgence vitale, composez le <strong>15</strong> (SAMU) ou le <strong>112</strong>.
@@ -65,11 +53,11 @@ const description =
 
 	<h2>4. Hébergement</h2>
 	<p>
-		Le site est hébergé par <strong>{siteConfig.hosting.name}</strong>, {siteConfig.hosting.address}.
-		{siteConfig.hosting.phone ? ` Téléphone : ${siteConfig.hosting.phone}.` : ''}
-	</p>
-	<p class="muted">
-		À compléter impérativement avec le nom, l’adresse et le téléphone de votre hébergeur (obligation légale).
+		Le site est hébergé par <strong>{siteConfig.hosting.name}</strong>, {siteConfig.hosting.legalForm},
+		{siteConfig.hosting.registration}.<br />
+		Adresse&nbsp;: {siteConfig.hosting.address}.<br />
+		Téléphone&nbsp;: {siteConfig.hosting.phone}.<br />
+		Site web&nbsp;: <a href={siteConfig.hosting.url} rel="noopener noreferrer">{siteConfig.hosting.url.replace(/^https?:\/\//, '')}</a>.
 	</p>
 
 	<h2>5. Conception du site</h2>
@@ -114,7 +102,7 @@ const description =
 	</div>
 	<p>
 		Le présent site a pour vocation de fournir une <strong>information factuelle</strong> sur l’activité du cabinet
-		(parcours des praticiens, moyens de contact, orientations vers la prise de rendez-vous). Il ne constitue pas une
+		(parcours du praticien, moyens de contact, orientations vers la prise de rendez-vous). Il ne constitue pas une
 		offre commerciale au sens du droit de la consommation et ne remplace pas une consultation.
 	</p>
 

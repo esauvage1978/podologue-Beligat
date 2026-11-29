@@ -1,0 +1,117 @@
+# Renommez/dupliquez ces règles sur l’hébergeur si Apache ne lit pas ce fichier (ex. sous-dossier).
+
+# Jeu de caractères par défaut des réponses texte (HTML servi en « text/html; charset=UTF-8 »)
+AddDefaultCharset UTF-8
+
+# Pas de listage des dossiers (/_astro/, /images/, /fonts/…)
+Options -Indexes
+
+# Page 404 personnalisée (générée par src/pages/404.astro → dist/404.html)
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+
+	# /sitemap.xml (URL testée par défaut par certains outils) → index des sitemaps, en une seule 301 vers l’https
+	RewriteCond %{HTTP_HOST} ^(www\.)?podologue-beligat\.fr$ [NC]
+	RewriteRule ^sitemap\.xml$ https://podologue-beligat.fr/sitemap-index.xml [L,R=301]
+
+	# Production seulement : UNE seule 301 vers https sans www, pour toutes les URL
+	# (http://, http://www. et https://www. → https://podologue-beligat.fr/…)
+	# La 1re condition limite la règle au domaine de prod (évite les boucles sur localhost WAMP).
+	# Logique Apache : cond1 ET (cond2 OU cond3).
+	RewriteCond %{HTTP_HOST} ^(www\.)?podologue-beligat\.fr$ [NC]
+	RewriteCond %{HTTP_HOST} ^www\. [NC,OR]
+	RewriteCond %{HTTPS} !=on
+	RewriteRule ^ https://podologue-beligat.fr%{REQUEST_URI} [L,R=301]
+
+	# Évite l’URL dupliquée .../index.html (même contenu que .../) — cause fréquente du statut GSC
+	RewriteCond %{THE_REQUEST} /index\.html[\s?] [NC]
+	RewriteRule ^(.*)index\.html$ /$1 [L,R=301]
+</IfModule>
+
+# En-têtes de sécurité (mod_headers)
+<IfModule mod_headers.c>
+	# HSTS : uniquement sur les réponses HTTPS (1 an, sans includeSubDomains ni preload par prudence)
+	<If "%{HTTPS} == 'on'">
+		Header always set Strict-Transport-Security "max-age=31536000"
+	</If>
+	Header always set X-Content-Type-Options "nosniff"
+	Header always set Referrer-Policy "strict-origin-when-cross-origin"
+	Header always set X-Frame-Options "SAMEORIGIN"
+	Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+</IfModule>
+
+# Compression gzip (mod_deflate — standard sur o2switch / Apache 2.4)
+<IfModule mod_deflate.c>
+	AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript
+	AddOutputFilterByType DEFLATE application/javascript application/json application/xml application/rss+xml
+	AddOutputFilterByType DEFLATE image/svg+xml
+
+	# Ne pas compresser les formats déjà compressés
+	SetEnvIfNoCase Request_URI \.(?:gif|jpe?g|png|webp|ico|avif|woff|woff2|zip|gz|bz2|rar|7z)$ no-gzip dont-vary
+	SetEnvIfNoCase Request_URI \.(?:mp4|webm|ogg|mp3|wav)$ no-gzip dont-vary
+
+	<IfModule mod_headers.c>
+		Header append Vary Accept-Encoding env=!dont-vary
+	</IfModule>
+</IfModule>
+
+# Durées de cache par type MIME (mod_expires)
+<IfModule mod_expires.c>
+	ExpiresActive On
+	ExpiresDefault "access plus 1 week"
+
+	# Pages HTML : toujours revalider (contenu éditorial)
+	ExpiresByType text/html "access plus 0 seconds"
+
+	# Sitemaps et robots
+	ExpiresByType text/xml "access plus 1 day"
+	ExpiresByType application/xml "access plus 1 day"
+	ExpiresByType text/plain "access plus 1 day"
+
+	# CSS / JS (fichiers _astro/ hashés en build)
+	ExpiresByType text/css "access plus 1 year"
+	ExpiresByType application/javascript "access plus 1 year"
+	ExpiresByType text/javascript "access plus 1 year"
+
+	# Images et favicons
+	ExpiresByType image/webp "access plus 1 year"
+	ExpiresByType image/png "access plus 1 year"
+	ExpiresByType image/jpeg "access plus 1 year"
+	ExpiresByType image/gif "access plus 1 year"
+	ExpiresByType image/svg+xml "access plus 1 year"
+	ExpiresByType image/x-icon "access plus 1 month"
+	ExpiresByType image/vnd.microsoft.icon "access plus 1 month"
+
+	# Polices locales éventuelles
+	ExpiresByType font/woff "access plus 1 year"
+	ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# En-têtes Cache-Control (complète mod_expires)
+<IfModule mod_headers.c>
+	<FilesMatch "\.(html)$">
+		Header set Cache-Control "no-cache, must-revalidate"
+	</FilesMatch>
+
+	<FilesMatch "\.(css|js)$">
+		Header set Cache-Control "public, max-age=31536000, immutable"
+	</FilesMatch>
+
+	<FilesMatch "\.(webp|png|jpe?g|gif|svg)$">
+		Header set Cache-Control "public, max-age=31536000"
+	</FilesMatch>
+
+	<FilesMatch "\.(woff2?)$">
+		Header set Cache-Control "public, max-age=31536000, immutable"
+	</FilesMatch>
+
+	<FilesMatch "\.(ico)$">
+		Header set Cache-Control "public, max-age=2592000"
+	</FilesMatch>
+
+	<FilesMatch "^(robots\.txt|sitemap.*\.xml)$">
+		Header set Cache-Control "public, max-age=86400"
+	</FilesMatch>
+</IfModule>

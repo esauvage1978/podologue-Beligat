@@ -1,0 +1,34 @@
+---
+/**
+ * Bandeau de consentement (CNIL) : Google Analytics 4 n’est chargé qu’après « Accepter ».
+ * Choix mémorisé 6 mois dans localStorage (clé « pb-cookie-consent »), modifiable sur /gestion-cookies/
+ * ou via le lien « Gérer mes cookies » du footer (window.pbConsent.open()).
+ * Le script d’initialisation (lecture du choix + chargement GA) est dans SiteLayout (<head>).
+ */
+---
+
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Choix des cookies" hidden>
+	<div class="cookie-banner__inner">
+		<p class="cookie-banner__text">
+			Nous utilisons Google Analytics pour mesurer la fréquentation du site, uniquement avec votre accord. Vous
+			pouvez changer d’avis à tout moment. <a href="/gestion-cookies/">En savoir plus</a>
+		</p>
+		<div class="cookie-banner__actions">
+			<button type="button" class="btn btn--primary" data-consent="denied">Tout refuser</button>
+			<button type="button" class="btn btn--primary" data-consent="granted">Tout accepter</button>
+		</div>
+	</div>
+</div>
+
+<script is:inline>
+	(function () {
+		var banner = document.getElementById('cookie-banner');
+		if (!banner || !window.pbConsent) return;
+		banner.querySelectorAll('[data-consent]').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				window.pbConsent.set(btn.getAttribute('data-consent'));
+			});
+		});
+		if (window.pbConsent.get() === null) window.pbConsent.open();
+	})();
+</script>

@@ -19,7 +19,7 @@ Projet [Astro](https://astro.build/) pour un site vitrine. Le contenu (textes, i
 | Chemin                     | Rôle                          |
 |----------------------------|-------------------------------|
 | `/`                        | Accueil                       |
-| `/qui-suis-je/`            | Qui sommes-nous (praticiens)  |
+| `/qui-suis-je/`            | Qui suis-je (praticien)       |
 | `/mes-services/`           | Actes & tarifs indicatifs     |
 | `/plan-acces/`             | Carte, accès PMR, contact     |
 | `/mentions-legales/`, etc. | Pages légales                 |

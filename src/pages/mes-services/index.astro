@@ -1,100 +1,294 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { siteConfig } from '../../config/site';
+import { siteConfig, phoneTelHref, formatStreetLine } from '../../config/site';
+import { media } from '../../config/media';
 
-const title = 'Soins & bilans — semelles orthopédiques, podologie du sport, pédicurie';
+// Titre ≤ 60 caractères : « pédicure armentières », « bilan podologique », « semelles orthopédiques »
+const title = 'Pédicure-podologue Armentières : bilan podologique, semelles';
 const description =
-	'Actes de pédicurie-podologie à Armentières : bilan podologique et postural, semelles orthopédiques sur mesure, orthèses plantaires, podologie du sport, orthonyxie, K-tape, pédicurie. Tarifs indicatifs.';
+	'Bilan podologique et postural, semelles orthopédiques sur mesure, pédicurie, podologie du sport et de l’enfant au Pôle Santé d’Armentières. RDV Doctolib.';
+const phone = siteConfig.phone?.trim();
+const doctolib = siteConfig.doctolibUrl;
+const [cabSoins, cabPlateau] = [media.cabinet[0], media.cabinet[1]];
+const homeRadiusKm = Math.round(siteConfig.geo.homeVisitRadiusM / 1000);
+
+/** Sommaire : un lien par section (ancres stables, réutilisables depuis d’autres pages) */
+const toc = [
+	{ id: 'bilan-podologique', label: 'Bilan podologique' },
+	{ id: 'bilan-postural', label: 'Bilan postural' },
+	{ id: 'semelles', label: 'Semelles orthopédiques' },
+	{ id: 'podologie-du-sport', label: 'Podologie du sport' },
+	{ id: 'podopediatrie', label: 'Enfants' },
+	{ id: 'pedicurie', label: 'Pédicurie' },
+	{ id: 'therapie-manuelle', label: 'Thérapie manuelle, K-tape' },
+	{ id: 'domicile', label: 'À domicile' },
+	{ id: 'faq', label: 'Tarifs et FAQ' },
+];
+
+/**
+ * FAQ de la page : uniquement des réponses déjà présentes sur le site (accueil, plan d’accès, qui suis-je).
+ * `answer` = texte du JSON-LD ; `html` = version affichée (avec liens).
+ */
+const faq = [
+	{
+		q: 'Comment prendre rendez-vous chez le pédicure-podologue ?',
+		answer: `En ligne sur Doctolib, ou par téléphone au ${phone}. Les visites à domicile se réservent uniquement par téléphone.`,
+		html: `En ligne sur <a href="${doctolib}" target="_blank" rel="noopener noreferrer">Doctolib</a>, ou par téléphone au <a href="${phoneTelHref(phone)}">${phone}</a>. Les visites à domicile se réservent uniquement par téléphone.`,
+	},
+	{
+		q: 'Combien coûte une consultation ?',
+		answer:
+			'Les tarifs indicatifs sont affichés sur Doctolib et lemedecin.fr ; ils varient selon les actes réalisés. Le praticien vous informe avant tout dépassement éventuel. Règlement par chèque, espèces, carte bancaire ou virement.',
+		html: `Les tarifs indicatifs sont affichés sur Doctolib et <a href="${siteConfig.leMedecinUrl}" target="_blank" rel="noopener noreferrer">lemedecin.fr</a>&nbsp;; ils varient selon les actes réalisés. Le praticien vous informe avant tout dépassement éventuel. Règlement par chèque, espèces, carte bancaire ou virement.`,
+	},
+	{
+		q: 'Les semelles orthopédiques sont-elles remboursées ?',
+		answer:
+			'Elles sont partiellement remboursées par la Sécurité sociale sur ordonnance, avec un complément variable selon votre mutuelle. Le reste à charge vous est indiqué avant tout acte.',
+	},
+	{
+		q: 'Le cabinet propose-t-il de la posturologie ?',
+		answer:
+			'Le cabinet réalise des bilans posturaux dans le champ du pied, de la marche et des appuis, coordonnés avec le bilan podologique. Julien Beligat a suivi des formations continues en posturologie.',
+	},
+	{
+		q: 'Où se trouve le cabinet ?',
+		answer: `Au ${siteConfig.structure.name}, ${formatStreetLine()}, au 2e étage, avec ascenseur et accès PMR.`,
+		html: `Au ${siteConfig.structure.name}, ${formatStreetLine()}, au 2<sup>e</sup> étage, avec ascenseur et accès PMR. Transports et parking&nbsp;: voir le <a href="/plan-acces/">plan d’accès</a>.`,
+	},
+];
+
+const faqLd = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: faq.map((item) => ({
+		'@type': 'Question',
+		name: item.q,
+		acceptedAnswer: { '@type': 'Answer', text: item.answer },
+	})),
+};
 ---
 
-<SiteLayout {title} {description} canonicalPath="/mes-services/">
+<SiteLayout {title} {description} canonicalPath="/mes-services/" titleSuffix={false} breadcrumbLabel="Mes services"
+	ogImage="/og/mes-services.jpg"
+	ogImageAlt="Soins podologiques et semelles orthopédiques au Cabinet Beligat, Armentières"
+>
+	<script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />
+
 	<section class="hero-mesh" style="padding:clamp(2.5rem,6vw,4rem) 0">
 		<div class="container">
-			<h1 class="display" style="margin:0 0 0.75rem">Mes services</h1>
-			<p class="lead" style="max-width:42rem">
-				Une offre de soins centrée sur le <strong>bilan</strong>, la <strong>prévention</strong> et les
-				<strong>orthèses plantaires</strong> lorsqu’elles sont pertinentes — sans incitation au sur-traitement : chaque
-				parcours est discuté avec vous.
-			</p>
-			<div class="btn-group" style="margin-top:1.5rem">
-				<a class="btn btn--primary" href={siteConfig.doctolibUrl} target="_blank" rel="noopener noreferrer">
-					Réserver sur Doctolib
-				</a>
+			<div>
+				<h1 class="display" style="margin:0 0 0.75rem">Bilans, semelles orthopédiques et soins des pieds à Armentières</h1>
+				<p class="lead" style="max-width:44rem">
+					<a href="/qui-suis-je/" style="color:inherit">Julien Beligat</a>, pédicure-podologue diplômé d’État, vous
+					reçoit au <strong>{siteConfig.structure.name}</strong> pour une podologie du quotidien, à tout âge&nbsp;:
+					bilans, semelles sur mesure, podologie du sport, suivi des enfants et soins de pédicurie. Chaque prise en
+					charge est expliquée avant d’être proposée.
+				</p>
+				<div class="btn-group" style="margin-top:1.5rem">
+					<a class="btn btn--primary" href={doctolib} target="_blank" rel="noopener noreferrer">
+						Réserver sur Doctolib
+					</a>
+					{
+						phone && (
+							<a class="btn btn--light" href={phoneTelHref(phone)}>
+								Appeler le {phone}
+							</a>
+						)
+					}
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<section class="section section--white prose-page" id="semelles">
+	<section class="section section--white prose-page services-page">
 		<div class="container">
-			<h2 style="margin-top:0">Semelles & orthèses plantaires</h2>
-			<p>
-				Les <strong>semelles orthopédiques sur mesure</strong> corrigent ou soulagent des déséquilibres d’appui,
-				stabilisent la cheville ou déchargent une zone douloureuse. Elles s’inscrivent souvent après un
-				<strong>bilan podologique</strong> et/ou <strong>bilan postural</strong>, parfois sur prescription médicale
-				selon les cas.
-			</p>
-			<p>
-				Nous précisons le <strong>délai de fabrication</strong>, le type de chaussage compatible et le
-				<strong>plan de contrôle</strong> (un premier rendez-vous de contrôle est habituellement prévu dans les mois
-				suivant la livraison, selon le protocole du cabinet).
-			</p>
-			<div
-				style="background:linear-gradient(135deg,rgba(46,82,98,0.08),rgba(204,130,51,0.12));border-radius:var(--radius-lg);padding:1.5rem;margin:1.5rem 0;border:1px solid rgba(46,82,98,0.12)"
-			>
-				<p style="margin:0;font-weight:700;color:var(--color-primary-dark)">Tarifs indicatifs (annuaires publics)</p>
-				<p class="muted" style="margin:0.5rem 0 0;font-size:0.95rem">
-					Les montants communiqués sur Doctolib ou lemedecin.fr sont <strong>indicatifs</strong> : ils peuvent varier
-					selon les actes réalisés, la complexité du bilan et les ajustements nécessaires. Tout dépassement doit être
-					<strong>expliqué au préalable</strong>.
-				</p>
-				<ul style="margin:0.75rem 0 0">
-					<li>Bilan podologique — bilan postural (ordre de grandeur courant sur annuaires&nbsp;: autour de 50–60&nbsp;€)</li>
-					<li>Bilan + semelles orthopédiques (premier contrôle inclus dans le protocole annoncé&nbsp;: fourchettes types 120–170&nbsp;€ ou 125–145&nbsp;€ selon sources)</li>
-					<li>Soin de pédicurie (ex.&nbsp;33–35&nbsp;€ selon fiches publiques)</li>
-				</ul>
+			<nav class="services-toc" aria-label="Sommaire des services">
+				{
+					toc.map((item) => (
+						<a href={`#${item.id}`}>{item.label}</a>
+					))
+				}
+			</nav>
+
+			<div class="photo-grid photo-grid--duo" style="margin:0 0 2rem">
+				<figure>
+					<img
+						src={cabPlateau.src}
+						srcset={`/images/2025-01-27_2-400.webp 400w, ${cabPlateau.src} 640w`}
+						sizes="(max-width: 640px) 46vw, 384px"
+						alt="Plateau technique du cabinet de podologie au Pôle Santé d’Armentières."
+						width="640"
+						height="480"
+						loading="lazy"
+						decoding="async"
+					/>
+				</figure>
+				<figure>
+					<img
+						src={cabSoins.src}
+						srcset={`/images/2025-01-27-400.webp 400w, ${cabSoins.src} 480w`}
+						sizes="(max-width: 640px) 46vw, 384px"
+						alt="Espace de soins du cabinet de pédicurie-podologie à Armentières."
+						width="480"
+						height="640"
+						loading="lazy"
+						decoding="async"
+					/>
+				</figure>
 			</div>
 
-			<h2>Bilans & prévention</h2>
-			<ul>
-				<li><strong>Bilan podologique</strong> — analyse de la marche, des appuis et de la statique du pied.</li>
-				<li><strong>Bilan postural</strong> — lien entre posture globale et sollicitations du membre inférieur.</li>
-				<li><strong>Bilan sportif</strong> — adapté aux contraintes de la discipline (running, sports collectifs, etc.).</li>
-				<li><strong>Podologie pédiatrique</strong> — suivi de l’enfant selon les indications.</li>
-			</ul>
-
-			<h2>Soins de pédicurie</h2>
+			<h2 id="bilan-podologique" style="margin-top:0">Bilan podologique</h2>
 			<p>
-				Soins des épaississements de peau (cors, durillons), <strong>ongle incarné</strong>, affections unguéales ou
-				cutanées dans le cadre légal de la profession — avec matériel stérile ou à usage adapté et hygiène renforcée.
+				Le bilan podologique est le point de départ de la plupart des prises en charge. Il s’adresse à toute personne
+				qui ressent une douleur ou une gêne au pied, à la cheville ou au genou, une fatigue à la marche, ou qui
+				souhaite vérifier ses appuis&nbsp;: adulte, adolescent ou senior.
 			</p>
-
-			<h2>Techniques complémentaires (selon indication)</h2>
-			<ul>
-				<li><strong>Orthonyxie</strong> — correction mécanique des ongles.</li>
-				<li><strong>K-tape</strong> — bandage proprioceptif dans des indications précises.</li>
-				<li><strong>Thérapie manuelle</strong> pied et cheville.</li>
-				<li><strong>Traitement des verrues plantaires</strong> — protocole encadré (nombre d’applications limité).</li>
-			</ul>
-
-			<h2>Visites à domicile</h2>
 			<p>
-				Conformément aux informations portées à la connaissance du public sur les plateformes de rendez-vous, les
-				<strong>visites à domicile</strong> s’organisent <strong>uniquement par téléphone</strong>, hors réservation
-				en ligne. La zone couverte est présentée à titre <strong>indicatif</strong> sur la page
-				<a href="/plan-acces/">Plan d’accès</a> (carte).
+				<strong>Déroulement</strong>&nbsp;: un temps d’échange sur l’histoire de la gêne et vos activités, puis un
+				examen clinique du pied, l’analyse de la marche et l’étude des appuis, statiques et dynamiques selon les
+				besoins. Les conclusions et les options possibles (conseils, soins, semelles…) vous sont ensuite expliquées.
+			</p>
+			<p class="service-cta">
+				<a href={doctolib} target="_blank" rel="noopener noreferrer">Réserver un bilan podologique sur Doctolib</a>
 			</p>
 
-			<h2>Moyens de paiement</h2>
-			<p class="muted">
-				Chèque, espèces, carte bancaire et virement — selon les modalités affichées en cabinet et sur les annuaires.
+			<h2 id="bilan-postural">Bilan postural (podologie et posture)</h2>
+			<p>
+				Le bilan postural s’intéresse au lien entre la posture globale et les contraintes subies par le membre
+				inférieur. Il est réalisé dans le champ du pied, de la marche et des appuis, en complément du bilan
+				podologique, par un pédicure-podologue formé en posturologie.
+			</p>
+			<p>
+				<strong>Pour qui</strong>&nbsp;: les personnes dont les douleurs semblent liées à la façon de se tenir ou de
+				se déplacer. <strong>Déroulement</strong>&nbsp;: observation de la posture debout et en mouvement, en
+				complément de l’examen du pied, puis échange sur les suites à donner.
+			</p>
+			<p class="service-cta">
+				<a href={doctolib} target="_blank" rel="noopener noreferrer">Prendre rendez-vous pour un bilan postural</a>
 			</p>
 
-			<p style="margin-top:2rem">
-				<a class="btn btn--primary" href={siteConfig.doctolibUrl} target="_blank" rel="noopener noreferrer">
-					Choisir un créneau
-				</a>
-				<a class="btn btn--outline" href="/plan-acces/">Accès au cabinet</a>
+			<h2 id="semelles">Semelles orthopédiques sur mesure</h2>
+			<p>
+				Les semelles orthopédiques (orthèses plantaires) corrigent ou soulagent un déséquilibre d’appui, stabilisent
+				la cheville ou déchargent une zone douloureuse. Elles ne sont jamais «&nbsp;standard&nbsp;»&nbsp;: elles
+				découlent d’un bilan et, selon les cas, d’une prescription médicale. Elles conviennent au quotidien comme au
+				sport.
 			</p>
+			<ol class="step-list">
+				<li><strong>Écoute et examen</strong> — histoire de la douleur, analyse de la marche et de l’appui.</li>
+				<li><strong>Prise d’empreinte</strong> — moulage ou numérisation, selon les indications.</li>
+				<li>
+					<strong>Conception</strong> — choix des matériaux, des zones de soutien et de décharge, selon vos
+					chaussures.
+				</li>
+				<li>
+					<strong>Contrôle</strong> — ajustements après livraison&nbsp;; un premier contrôle est habituellement prévu
+					dans les mois qui suivent. Le délai de fabrication vous est précisé au départ.
+				</li>
+			</ol>
+			<p class="service-cta">
+				<a href={doctolib} target="_blank" rel="noopener noreferrer">Réserver pour des semelles orthopédiques</a>
+			</p>
+
+			<h2 id="podologie-du-sport">Podologie du sport</h2>
+			<p>
+				Julien Beligat est titulaire du DU Podologie du sport de l’Université de Lille. Coureurs, footballeurs et
+				sportifs amateurs viennent pour une douleur liée à leur pratique, pour prévenir les blessures ou pour adapter
+				leur chaussage.
+			</p>
+			<p>
+				<strong>Déroulement</strong>&nbsp;: bilan biomécanique tenant compte des contraintes propres à la discipline
+				(course, sports collectifs…), puis, si besoin, semelles de sport, conseils de chaussage ou K-tape. Le
+				<a href="/qui-suis-je/">parcours de Julien Beligat</a> détaille ses formations.
+			</p>
+			<p class="service-cta">
+				<a href={doctolib} target="_blank" rel="noopener noreferrer">Réserver un bilan du sportif</a>
+			</p>
+
+			<h2 id="podopediatrie">Podologie de l’enfant (podopédiatrie)</h2>
+			<p>
+				Le suivi podologique de l’enfant concerne la marche, les troubles de l’appui ou des pieds plats ou creux.
+				La consultation se fait en présence d’un parent&nbsp;: observation de la marche, examen clinique, puis
+				explications. Si elles sont indiquées, des semelles adaptées à la croissance sont proposées et réévaluées
+				au fil des contrôles.
+			</p>
+			<p class="service-cta">
+				<a href={doctolib} target="_blank" rel="noopener noreferrer">Prendre rendez-vous pour un enfant</a>
+			</p>
+
+			<h2 id="pedicurie">Soins de pédicurie</h2>
+			<p>
+				La pédicurie fait partie du diplôme de pédicure-podologue&nbsp;: ce sont des soins médicaux, distincts de la
+				pédicure esthétique. Ils concernent les cors, durillons, ongles incarnés et autres affections de la peau et
+				des ongles du pied, à tout âge.
+			</p>
+			<p>
+				<strong>Déroulement</strong>&nbsp;: examen du pied, soin réalisé avec du matériel stérile dans le respect des
+				règles d’asepsie, puis conseils. Selon la situation, d’autres techniques peuvent être proposées&nbsp;:
+				onychoplastie (reconstruction de l’ongle), orthonyxie (correction de la courbure de l’ongle) ou traitement
+				des verrues plantaires selon un protocole encadré.
+			</p>
+			<p class="service-cta">
+				<a href={doctolib} target="_blank" rel="noopener noreferrer">Réserver un soin de pédicurie</a>
+			</p>
+
+			<h2 id="therapie-manuelle">Thérapie manuelle et K-tape</h2>
+			<p>
+				Selon l’indication, le bilan peut déboucher sur de la thérapie manuelle du pied et de la cheville, ou sur la
+				pose d’un K-tape, un bandage proprioceptif utilisé dans des indications précises, notamment chez le sportif.
+				Elles sont proposées après examen.
+			</p>
+			<p class="service-cta">
+				<a href={doctolib} target="_blank" rel="noopener noreferrer">Prendre rendez-vous sur Doctolib</a>
+			</p>
+
+			<h2 id="domicile">Visites à domicile</h2>
+			<p>
+				Pour les patients à mobilité réduite (personnes âgées, suites d’une opération), des visites à domicile sont
+				possibles dans un rayon indicatif d’environ {homeRadiusKm}&nbsp;km autour d’Armentières, selon le planning.
+				Elles se réservent <strong>uniquement par téléphone</strong>, pas sur Doctolib. La zone est représentée sur
+				la carte du <a href="/plan-acces/">plan d’accès</a>.
+			</p>
+			{
+				phone && (
+					<p class="service-cta">
+						<a href={phoneTelHref(phone)}>Appeler le {phone} pour une visite à domicile</a>
+					</p>
+				)
+			}
+
+			<h2 id="faq">Questions fréquentes</h2>
+			<div class="faq-list">
+				{
+					faq.map((item) => (
+						<div class="faq-item">
+							<h3>{item.q}</h3>
+							<p class="muted" style="margin:0" set:html={item.html ?? item.answer} />
+						</div>
+					))
+				}
+			</div>
+
+			<div class="card card--accent rdv-box" style="margin-top:2.5rem">
+				<h2 style="margin-top:0">Prendre rendez-vous au cabinet d’Armentières</h2>
+				<p>
+					En ligne sur Doctolib
+					{
+						phone && (
+							<>
+								{' '}ou par téléphone au <a href={phoneTelHref(phone)}><strong>{phone}</strong></a> (seul moyen pour
+								les visites à domicile)</>
+						)
+					}. Cabinet&nbsp;: {siteConfig.structure.name}, {formatStreetLine()}, 2<sup>e</sup> étage.
+				</p>
+				<p style="margin-bottom:0">
+					<a class="btn btn--primary" href={doctolib} target="_blank" rel="noopener noreferrer">
+						Choisir un créneau
+					</a>
+					<a class="btn btn--outline" href="/plan-acces/">Accès au cabinet</a>
+				</p>
+			</div>
 		</div>
 	</section>
 </SiteLayout>

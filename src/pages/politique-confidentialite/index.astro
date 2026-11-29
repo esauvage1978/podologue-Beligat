@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProtectedEmail from '../../components/ProtectedEmail.astro';
 import { siteConfig, formatStructureAddress } from '../../config/site';
 
 const title = 'Politique de confidentialité';
@@ -17,16 +18,15 @@ const description =
 
 	<h2>1. Qui est responsable du traitement&nbsp;?</h2>
 	<p>
-		Les traitements de données mis en œuvre via ce site sont sous la responsabilité des <strong
-			>pédicures-podologues</strong
+		Les traitements de données mis en œuvre via ce site sont sous la responsabilité du <strong
+			>pédicure-podologue</strong
 		> exerçant au sein du <strong>{siteConfig.siteName}</strong>, {formatStructureAddress()}.
 	</p>
 	<p>
 		Interlocuteur privilégié pour les questions relatives aux données personnelles (hors exercice du secret
-		professionnel sur le fond des soins)&nbsp;: <a href={`mailto:${siteConfig.contactEmail}`}
-			>{siteConfig.contactEmail}</a
-		>
-		<span class="muted">(à remplacer par l’adresse réelle du cabinet dans <code>src/config/site.ts</code>).</span>
+		professionnel sur le fond des soins)&nbsp;: <ProtectedEmail
+			email={siteConfig.contactEmail}
+		/>.
 	</p>
 
 	<h2>2. Secret professionnel</h2>
@@ -46,6 +46,13 @@ const description =
 			<strong>Données de navigation techniques</strong> (logs côté hébergeur, adresse IP, horodatage, navigateur) dans
 			la mesure où l’hébergeur ou l’outil de sécurité les conserve — voir aussi la page <a href="/gestion-cookies/"
 				>Cookies</a
+			>.
+		</li>
+		<li>
+			<strong>Données de fréquentation agrégées</strong> via <strong>Google Analytics 4</strong> (identifiant de mesure
+			<code>{siteConfig.analytics.ga4MeasurementId}</code>)&nbsp;: pages consultées, interactions de base, informations
+			sur l’appareil et le navigateur sous une forme pseudonymisée, dans la logique décrite sur la page <a
+				href="/gestion-cookies/">Cookies</a
 			>.
 		</li>
 		<li>
@@ -72,10 +79,20 @@ const description =
 			<strong>Données de santé</strong> (si vous en communiquez)&nbsp;: soins ou gestion de la relation de soins /
 			accompagnement vers un rendez-vous, conformément au Code de la santé publique et au RGPD (article&nbsp;9).
 		</li>
+		<li>
+			<strong>Mesure d’audience du site</strong> (statistiques de fréquentation)&nbsp;: finalité de <strong
+				>connaissance de l’utilisation du site</strong> et d’amélioration de l’information au public&nbsp;; base
+			pertinente selon le paramétrage des traceurs (notamment <strong>consentement</strong> pour les cookies non
+			strictement nécessaires — voir la <a href="https://www.cnil.fr/">CNIL</a> et la page <a href="/gestion-cookies/"
+				>Cookies</a
+			>).
+		</li>
 	</ul>
 	<p>
 		Le site ne vend ni ne loue vos données. Aucune <strong>publicité ciblée</strong> ni profilage marketing n’est
-		réalisé dans la version actuelle du site, conformément aux exigences déontologiques de la profession (<a
+		réalisé sur ce site (la mesure d’audience via Google Analytics&nbsp;4 sert aux <strong>statistiques de
+			fréquentation</strong>, pas à la publicité personnalisée), conformément aux exigences déontologiques de la
+		profession (<a
 			href="https://www.onpp.fr/deontologie/recommandations-deontologiques/information-et-communication-des-pedicures-podologues-au-public.html"
 			>recommandations ONPP</a
 		>).
@@ -87,6 +104,13 @@ const description =
 		sous-traitants strictement nécessaires (hébergeur, prestataire technique lié au site ou à la messagerie), dans le
 		respect du RGPD et, pour les données de santé, des règles applicables aux hébergeurs de données de santé lorsque
 		c’est requis.
+	</p>
+	<p>
+		La <strong>mesure d’audience</strong> est assurée par <strong>Google Analytics 4</strong> (Google Ireland Limited /
+		Google LLC), qui agit comme sous-traitant ou prestataire d’outil d’analyse selon les termes de Google&nbsp;; plus de
+		détails&nbsp;:
+		<a href="https://policies.google.com/privacy?hl=fr" rel="noopener noreferrer">politique de confidentialité Google</a
+		>.
 	</p>
 	<p>
 		Si vous utilisez <strong>Doctolib</strong> pour prendre rendez-vous, les données saisies sur cette plateforme sont
@@ -101,6 +125,12 @@ const description =
 			éventuel limité en cas d’obligation légale.</li>
 		<li>Données de santé dans le cadre des soins&nbsp;: selon les durées légales applicables au dossier patient.</li>
 		<li>Logs techniques hébergeur&nbsp;: selon la politique du prestataire (souvent quelques semaines à quelques mois).</li>
+		<li>
+			Cookies et données associées à <strong>Google Analytics 4</strong>&nbsp;: typiquement jusqu’à <strong
+				>24 mois</strong
+			> pour les identifiants de type <code>_ga</code> / <code>_ga_*</code>, selon les paramètres du compte Analytics
+			et de Google&nbsp;: voir la page <a href="/gestion-cookies/">Cookies</a>.
+		</li>
 	</ul>
 
 	<h2>7. Vos droits</h2>
@@ -118,9 +148,14 @@ const description =
 
 	<h2>8. Transferts hors Union européenne</h2>
 	<p>
-		Sauf mention contraire ultérieure, les traitements mis en œuvre visent à utiliser des prestataires situés dans
-		l’UE ou offrant des garanties conformes au RGPD. Toute évolution sera reflétée dans cette politique.
+		Les prestataires situés dans l’Union européenne ou offrant des garanties conformes au RGPD sont privilégiés.
+		Certaines activités de <strong>Google</strong> (dont l’infrastructure liée à Analytics) peuvent impliquer un
+		transfert de données vers des pays tiers, notamment les États-Unis, dans le cadre des mécanismes reconnus par la
+		réglementation (par exemple clauses contractuelles types) et des engagements de Google. Pour le détail&nbsp;:
+		<a href="https://policies.google.com/privacy?hl=fr" rel="noopener noreferrer">politique de confidentialité Google</a
+		>.
 	</p>
+	<p>Toute évolution substantielle des flux de données sera reflétée dans cette politique.</p>
 
 	<h2>9. Évolution</h2>
 	<p>

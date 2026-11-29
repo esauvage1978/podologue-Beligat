@@ -1,0 +1,54 @@
+---
+/**
+ * Page 404 personnalisée → dist/404.html
+ * Servie par Apache via « ErrorDocument 404 /404.html » (public/.htaccess).
+ * noindex + exclue du sitemap (astro.config.mjs).
+ */
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { siteConfig, phoneTelHref, formatStreetLine } from '../config/site';
+
+const title = 'Page introuvable';
+const description =
+	'Page introuvable. Cabinet Beligat, pédicure-podologue au Pôle Santé, 1 rue de Strasbourg, 59280 Armentières : rendez-vous sur Doctolib ou au 03 20 77 70 37.';
+const phone = siteConfig.phone?.trim();
+---
+
+<SiteLayout {title} {description} noIndex>
+	<section class="hero-mesh" style="padding:clamp(3rem,8vw,5rem) 0">
+		<div class="container">
+			<div class="error-hero">
+				<p class="error-code" aria-hidden="true">404</p>
+				<h1 class="display" style="margin:0 0 0.75rem">Cette page est introuvable</h1>
+				<p class="lead" style="max-width:40rem">
+					L’adresse saisie n’existe pas ou la page a été déplacée. Le cabinet, lui, n’a pas bougé&nbsp;: <strong
+						>{siteConfig.structure.name}</strong
+					>, {formatStreetLine()}.
+				</p>
+				<div class="btn-group" style="margin-top:1.5rem">
+					<a class="btn btn--primary" href="/">Retour à l’accueil</a>
+					<a class="btn btn--light" href={siteConfig.doctolibUrl} target="_blank" rel="noopener noreferrer">
+						Prendre rendez-vous sur Doctolib
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section section--white prose-page">
+		<div class="container">
+			<h2 style="margin-top:0">Vous cherchiez peut-être&nbsp;:</h2>
+			<ul>
+				<li><a href="/mes-services/">Mes services</a> — bilans, semelles orthopédiques sur mesure, pédicurie</li>
+				<li><a href="/qui-suis-je/">Qui suis-je</a> — Julien Beligat, pédicure-podologue</li>
+				<li><a href="/plan-acces/">Plan d’accès</a> — adresse, transports, parking</li>
+			</ul>
+			{
+				phone && (
+					<p>
+						Une question&nbsp;? Appelez le cabinet au <a href={phoneTelHref(phone)}>{phone}</a>.
+					</p>
+				)
+			}
+		</div>
+	</section>
+</SiteLayout>

@@ -3,9 +3,13 @@
  */
 export const media = {
 	julien: {
-		webp: '/images/julien_beligat.webp',
-		fallback: '/images/julien_beligat.png',
+		webp: '/images/julien.webp',
+		/** Réutilisé comme attribut `src` de secours du composant portrait. */
+		fallback: '/images/julien.webp',
 		alt: 'Julien Beligat, pédicure-podologue, au cabinet d’Armentières.',
+		/** Dimensions intrinsèques (évitent le décalage de mise en page / CLS) */
+		width: 294,
+		height: 325,
 	},
 	/** Photos du lieu / équipement (ordre = galerie) */
 	cabinet: [
