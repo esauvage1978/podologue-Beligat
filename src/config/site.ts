@@ -62,13 +62,17 @@ export const siteConfig = {
 	googleBusinessUrl: '' as string,
 
 	/**
-	 * TODO (à compléter) : horaires d’ouverture RÉELS du cabinet (ne pas inventer).
-	 * Tant que le tableau est vide, aucun horaire n’est affiché (plan d’accès, footer) ni ajouté au JSON-LD.
-	 * Exemple de format :
-	 *   { days: ['Monday', 'Tuesday', 'Thursday', 'Friday'], opens: '08:30', closes: '19:00' },
-	 *   { days: ['Saturday'], opens: '08:30', closes: '12:00' },
+	 * Horaires d’ouverture du cabinet (fournis le 29/11/2026).
+	 * Samedi et dimanche : fermé (non listés ici ; mention affichée à part).
 	 */
-	openingHours: [] as OpeningHoursSlot[],
+	openingHours: [
+		{ days: ['Monday'], opens: '09:00', closes: '18:30' },
+		{ days: ['Tuesday', 'Wednesday', 'Thursday'], opens: '08:30', closes: '18:30' },
+		{ days: ['Friday'], opens: '09:00', closes: '19:00' },
+	] as OpeningHoursSlot[],
+
+	/** Jours de fermeture, à afficher à la suite des plages d’ouverture. */
+	closedDaysNotice: 'Fermé le samedi et le dimanche.',
 
 	/** Toujours afficher via <ProtectedEmail> (jamais en clair ni dans le JSON-LD) : protection anti-collecte. */
 	contactEmail: 'julienbeligat@gmail.com',

@@ -32,8 +32,8 @@ const toc = [
 const faq = [
 	{
 		q: 'Comment prendre rendez-vous chez le pédicure-podologue ?',
-		answer: `En ligne sur Doctolib, ou par téléphone au ${phone}. Les visites à domicile se réservent uniquement par téléphone.`,
-		html: `En ligne sur <a href="${doctolib}" target="_blank" rel="noopener noreferrer">Doctolib</a>, ou par téléphone au <a href="${phoneTelHref(phone)}">${phone}</a>. Les visites à domicile se réservent uniquement par téléphone.`,
+		answer: `En ligne sur Doctolib, ou par téléphone au ${phone}, aux horaires d’ouverture du cabinet (du lundi au vendredi). Les visites à domicile se réservent uniquement par téléphone.`,
+		html: `En ligne sur <a href="${doctolib}" target="_blank" rel="noopener noreferrer">Doctolib</a>, ou par téléphone au <a href="${phoneTelHref(phone)}">${phone}</a>, aux <a href="/plan-acces/#horaires">horaires d’ouverture</a> du cabinet (du lundi au vendredi). Les visites à domicile se réservent uniquement par téléphone.`,
 	},
 	{
 		q: 'Combien coûte une consultation ?',
@@ -53,8 +53,8 @@ const faq = [
 	},
 	{
 		q: 'Où se trouve le cabinet ?',
-		answer: `Au ${siteConfig.structure.name}, ${formatStreetLine()}, au 2e étage, avec ascenseur et accès PMR.`,
-		html: `Au ${siteConfig.structure.name}, ${formatStreetLine()}, au 2<sup>e</sup> étage, avec ascenseur et accès PMR. Transports et parking&nbsp;: voir le <a href="/plan-acces/">plan d’accès</a>.`,
+		answer: `Au ${siteConfig.structure.name}, ${formatStreetLine()}, au 2e étage, avec ascenseur et accès PMR. Horaires d’ouverture du lundi au vendredi : voir la page plan d’accès.`,
+		html: `Au ${siteConfig.structure.name}, ${formatStreetLine()}, au 2<sup>e</sup> étage, avec ascenseur et accès PMR. Transports, parking et <a href="/plan-acces/#horaires">horaires d’ouverture</a>&nbsp;: voir le <a href="/plan-acces/">plan d’accès</a>.`,
 	},
 ];
 
