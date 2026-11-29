@@ -13,7 +13,7 @@ import { media } from '../../config/media';
 // Titre ≤ 60 caractères : requête « 1 rue de strasbourg armentières »
 const title = 'Pôle Santé – 1 rue de Strasbourg, Armentières : accès & RDV';
 const description =
-	'Accès au Pôle Santé d’Armentières, 1 rue de Strasbourg : cabinet du podologue Julien Beligat (2e étage, ascenseur, PMR, parking, bus). RDV au 03 20 77 70 37.';
+	'Accès au Pôle Santé d’Armentières, 1 rue de Strasbourg : cabinet du podologue Julien Beligat (2e étage, ascenseur, PMR, parking, bus). RDV 03 20 77 70 37.';
 const { lat, lng, homeVisitRadiusM } = siteConfig.geo;
 const phone = siteConfig.phone?.trim();
 const hours = formatOpeningHoursFr();
@@ -24,8 +24,6 @@ const googleBusinessUrl = siteConfig.googleBusinessUrl?.trim();
 	ogImage="/og/plan-acces.jpg"
 	ogImageAlt="Accès au Cabinet Beligat, Pôle Santé, 1 rue de Strasbourg à Armentières"
 >
-	<!-- Leaflet 1.9.4 hébergé sur le site (public/lib/) : plus de dépendance à unpkg.com -->
-	<link slot="head" rel="stylesheet" href="/lib/leaflet-1.9.4/leaflet.css" />
 
 	<section class="hero-mesh" style="padding:clamp(2.5rem,6vw,4rem) 0">
 		<div class="container">
@@ -130,7 +128,16 @@ const googleBusinessUrl = siteConfig.googleBusinessUrl?.trim();
 					media.cabinet.map((item) => (
 						<figure>
 							<a href={item.src} target="_blank" rel="noopener noreferrer">
-								<img src={item.src} alt={item.alt} width="400" height="400" loading="lazy" decoding="async" />
+								<img
+									src={item.src}
+									srcset={item.srcset}
+									sizes="(max-width: 640px) 46vw, 280px"
+									alt={item.alt}
+									width={item.width}
+									height={item.height}
+									loading="lazy"
+									decoding="async"
+								/>
 							</a>
 							<figcaption>{item.alt}</figcaption>
 						</figure>
@@ -163,6 +170,8 @@ const googleBusinessUrl = siteConfig.googleBusinessUrl?.trim();
 		</div>
 	</section>
 
+	<!-- CSS Leaflet hors du <head> pour ne pas bloquer le premier rendu ; juste avant le JS de la carte. -->
+	<link rel="stylesheet" href="/lib/leaflet-1.9.4/leaflet.css" />
 	<script is:inline src="/lib/leaflet-1.9.4/leaflet.js"></script>
 	<script is:inline>
 		document.addEventListener('DOMContentLoaded', () => {

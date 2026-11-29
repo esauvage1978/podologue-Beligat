@@ -11,7 +11,7 @@ const phone = siteConfig.phone?.trim();
 // Titre ≤ 60 caractères, requête principale « podologue armentières » en tête
 const title = 'Podologue Pédicure à Armentières : RDV Doctolib | Beligat';
 const description =
-	'Julien Beligat, pédicure-podologue à Armentières (Pôle Santé, 1 rue de Strasbourg). Semelles sur mesure, bilan et soins. RDV sur Doctolib ou au 03 20 77 70 37.';
+	'Julien Beligat, pédicure-podologue à Armentières (Pôle Santé, 1 rue de Strasbourg). Semelles sur mesure, bilan et soins. RDV Doctolib ou 03 20 77 70 37.';
 
 const faqLd = {
 	'@context': 'https://schema.org',
@@ -129,9 +129,11 @@ const faqLd = {
 					<img
 						class="hero-visual__cabinet"
 						src={cabHero.src}
+						srcset={cabHero.srcset}
+						sizes="(max-width: 640px) 100vw, 640px"
 						alt={cabHero.alt}
-						width="800"
-						height="600"
+						width={cabHero.width}
+						height={cabHero.height}
 						loading="eager"
 						decoding="async"
 						fetchpriority="high"
@@ -212,9 +214,11 @@ const faqLd = {
 				<img
 					class="semelles-figure__img"
 					src={cabSemelles.src}
+					srcset={cabSemelles.srcset}
+					sizes="(max-width: 640px) 100vw, 640px"
 					alt={cabSemelles.alt}
-					width="800"
-					height="600"
+					width={cabSemelles.width}
+					height={cabSemelles.height}
 					loading="lazy"
 					decoding="async"
 				/>

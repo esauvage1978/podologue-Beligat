@@ -7,20 +7,17 @@ interface Props {
 }
 
 const { class: className, priority = false } = Astro.props;
-const { webp, fallback, alt, width, height } = media.julien;
+const { fallback, alt, width, height } = media.julien;
 ---
 
-<picture>
-	<source srcset={webp} type="image/webp" />
-	<img
-		src={fallback}
-		alt={alt}
-		width={width}
-		height={height}
-		class={className}
-		loading={priority ? 'eager' : 'lazy'}
-		decoding="async"
-		fetchpriority={priority ? 'high' : undefined}
-		sizes="(max-width: 600px) 100vw, 320px"
-	/>
-</picture>
+<img
+	src={fallback}
+	alt={alt}
+	width={width}
+	height={height}
+	class={className}
+	loading={priority ? 'eager' : 'lazy'}
+	decoding="async"
+	fetchpriority={priority ? 'high' : undefined}
+	sizes="(max-width: 600px) 100vw, 320px"
+/>
