@@ -854,6 +854,25 @@ body.nav-open .float-cta {
 	gap: 0.5rem 1rem;
 }
 
+/* Ligne de crédit discrète, hors du bloc legal (opacity 0,75) pour garder un contraste AA. */
+.site-footer__credit {
+	margin: 0.4rem 0 0;
+	padding: 0;
+	text-align: center;
+	font-size: 0.78rem;
+	color: rgba(255, 255, 255, 0.88);
+}
+.site-footer__credit a {
+	color: #ffffff;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+.site-footer__credit a:hover,
+.site-footer__credit a:focus-visible {
+	color: var(--color-accent-on-dark);
+}
+
 /* Floating mobile CTA */
 .float-cta {
 	position: fixed;
