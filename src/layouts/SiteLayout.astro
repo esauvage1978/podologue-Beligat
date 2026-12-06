@@ -111,7 +111,7 @@ const jsonLd = {
 	'@graph': [
 		clinicJson,
 		{
-			'@type': ['Physician', 'Podiatrist'],
+			'@type': ['Person', 'Physician', 'Podiatrist'],
 			'@id': `${siteOrigin}/#beligat`,
 			name: `${pd.firstName} ${pd.lastName}`,
 			jobTitle: pd.title,
@@ -155,6 +155,7 @@ const ogAlt = ogImageAlt ?? `${siteConfig.brandName} — pédicure-podologue à 
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImageUrl} />
 		<meta name="twitter:image:alt" content={ogAlt} />
+		<link rel="describedby" type="text/plain" title="llms.txt" href={abs('/llms.txt')} />
 		<link rel="icon" href="/favicon.ico" sizes="48x48" />
 		<link rel="icon" type="image/png" href="/favicon-48.png" sizes="48x48" />
 		<link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192" />
